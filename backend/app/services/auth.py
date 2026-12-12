@@ -69,3 +69,41 @@ def register_user(db: Session, email: object, password: object) -> User:
     db.commit()
     db.refresh(user)
     return user
+
+
+
+def authenticate_user(db: Session, email: object, password: object) -> User | None:
+    """Return the matching user when the supplied credentials are valid."""
+    try:
+        normalized_email = normalize_email(email)
+    except (TypeError, ValueError):
+        return None
+
+    if not isinstance(password, str):
+        return None
+
+    user = db.query(User).filter_by(email=normalized_email).first()
+    if user is None or not verify_password(password, user.password_hash):
+        return None
+    return user
+
+
+def create_access_token(
+    user_id: int,
+    secret_key: str | None = None,
+    expires_delta=None,
+) -> str:
+    """Create a signed JWT containing the user's ID and an expiry timestamp."""
+    import os
+    from datetime import datetime, timedelta, timezone
+
+    from jose import jwt
+
+    signing_key = secret_key or os.getenv(
+        "JWT_SECRET_KEY",
+        "development-only-change-this-secret-before-deployment",
+    )
+    lifetime = expires_delta or timedelta(minutes=30)
+    expires_at = datetime.now(timezone.utc) + lifetime
+    payload = {"sub": str(user_id), "exp": expires_at}
+    return jwt.encode(payload, signing_key, algorithm="HS256")
