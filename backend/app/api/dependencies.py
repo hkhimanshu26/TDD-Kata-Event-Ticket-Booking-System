@@ -16,18 +16,30 @@ bearer_scheme = HTTPBearer(auto_error=False)
 
 def get_current_user(
     credentials: Annotated[
-        HTTPAuthorizationCredentials | None,
+        HTTPAuthorizationCredentials | str | None,
         Depends(bearer_scheme),
     ],
     db: Session = Depends(get_db),
 ) -> User:
-    """Decode a bearer token and return its active database user."""
+    """Decode a bearer token and return its active database user.
+
+    Accepting a string as well as HTTPAuthorizationCredentials also makes
+    this dependency straightforward to exercise directly in unit tests.
+    """
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid or expired authentication credentials.",
         headers={"WWW-Authenticate": "Bearer"},
     )
-    if credentials is None or credentials.scheme.lower() != "bearer":
+
+    if credentials is None:
+        raise unauthorized
+
+    if isinstance(credentials, str):
+        token = credentials
+    elif credentials.scheme.lower() == "bearer":
+        token = credentials.credentials
+    else:
         raise unauthorized
 
     secret_key = os.getenv("JWT_SECRET_KEY")
@@ -38,7 +50,7 @@ def get_current_user(
         )
 
     try:
-        payload = jwt.decode(credentials.credentials, secret_key, algorithms=["HS256"])
+        payload = jwt.decode(token, secret_key, algorithms=["HS256"])
         subject = payload.get("sub")
         user_id = int(subject)
     except (JWTError, TypeError, ValueError):
