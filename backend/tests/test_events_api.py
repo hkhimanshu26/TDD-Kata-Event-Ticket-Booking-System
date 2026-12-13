@@ -128,7 +128,7 @@ def test_public_event_list_endpoint_returns_upcoming_events(client, accounts):
 
 
 def test_public_event_list_endpoint_supports_search_and_filters(client, accounts):
-    db = client.state.testing_session()
+    db = client.testing_session()
     db.add_all([
         Event(
             name="Python Conference", event_code="PYTHON", venue="City Hall",
