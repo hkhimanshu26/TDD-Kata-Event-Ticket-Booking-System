@@ -37,7 +37,7 @@ def client(monkeypatch):
 
     app.dependency_overrides[get_db] = override_get_db
     with TestClient(app) as test_client:
-        test_client.state.testing_session = testing_session
+        test_client.testing_session = testing_session
         yield test_client
 
     app.dependency_overrides.clear()
@@ -47,7 +47,7 @@ def client(monkeypatch):
 
 @pytest.fixture()
 def accounts(client):
-    db = client.state.testing_session()
+    db = client.testing_session()
     admin = User(email="admin@example.com", password_hash="unused", role="admin")
     user = User(email="user@example.com", password_hash="unused", role="user")
     db.add_all([admin, user])
