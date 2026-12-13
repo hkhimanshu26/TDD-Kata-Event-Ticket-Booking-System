@@ -99,10 +99,9 @@ def create_access_token(
 
     from jose import jwt
 
-    signing_key = secret_key or os.getenv(
-        "JWT_SECRET_KEY",
-        "development-only-change-this-secret-before-deployment",
-    )
+    signing_key = secret_key or os.getenv("JWT_SECRET_KEY")
+    if not signing_key:
+        raise ValueError("JWT_SECRET_KEY must be configured before creating access tokens.")
     lifetime = expires_delta or timedelta(minutes=30)
     expires_at = datetime.now(timezone.utc) + lifetime
     payload = {"sub": str(user_id), "exp": expires_at}
