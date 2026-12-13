@@ -3,7 +3,7 @@
 These rules are independent of HTTP and database concerns so they can be
 reused by services and API endpoints.
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from math import isfinite
 from numbers import Real
 
@@ -37,12 +37,12 @@ def validate_event(
     if not isinstance(starts_at, datetime):
         raise EventRuleError("Event start time must be a valid datetime in the future.")
 
-    current_time = now or datetime.now(timezone.utc)
+    current_time = now or datetime.now(UTC)
     event_time = starts_at
     if event_time.tzinfo is None:
-        event_time = event_time.replace(tzinfo=timezone.utc)
+        event_time = event_time.replace(tzinfo=UTC)
     if current_time.tzinfo is None:
-        current_time = current_time.replace(tzinfo=timezone.utc)
+        current_time = current_time.replace(tzinfo=UTC)
     if event_time <= current_time:
         raise EventRuleError("Event start time must be in the future.")
 

@@ -1,5 +1,5 @@
 """Persistent ticket booking model."""
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
@@ -18,5 +18,5 @@ class Booking(Base):
     status: Mapped[str] = mapped_column(String(20), nullable=False, default="confirmed")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False,
-        default=lambda: datetime.now(timezone.utc),
+        default=lambda: datetime.now(UTC),
     )

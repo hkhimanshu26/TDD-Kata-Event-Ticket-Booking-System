@@ -1,5 +1,5 @@
 """HTTP integration tests for authenticated ticket booking endpoints."""
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -46,7 +46,7 @@ def setup(client):
     other = User(email="api-other@example.com", password_hash="unused")
     event = Event(
         name="API Conference", event_code="API-BOOK", venue="Main Hall",
-        category="Technology", starts_at=datetime.now(timezone.utc) + timedelta(days=10),
+        category="Technology", starts_at=datetime.now(UTC) + timedelta(days=10),
         ticket_price=300, total_seats=5, available_seats=5,
     )
     db.add_all([user, other, event])

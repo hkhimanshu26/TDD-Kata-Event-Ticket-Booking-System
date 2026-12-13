@@ -1,6 +1,6 @@
 """Database model tests for event records."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
@@ -29,7 +29,7 @@ def test_event_model_persists_event_details_and_inventory():
             description="A practical Python event",
             venue="City Convention Centre",
             category="Technology",
-            starts_at=datetime(2027, 1, 11, 10, 0, tzinfo=timezone.utc),
+            starts_at=datetime(2027, 1, 11, 10, 0, tzinfo=UTC),
             ticket_price=499.00,
             total_seats=150,
             available_seats=150,
@@ -47,8 +47,8 @@ def test_event_model_persists_event_details_and_inventory():
         assert saved.ticket_price == 499.00
         assert saved.total_seats == 150
         assert saved.available_seats == 150
-        assert saved.starts_at.replace(tzinfo=timezone.utc) == datetime(
-            2027, 1, 11, 10, 0, tzinfo=timezone.utc
+        assert saved.starts_at.replace(tzinfo=UTC) == datetime(
+            2027, 1, 11, 10, 0, tzinfo=UTC
         )
         assert saved.created_at is not None
     finally:
@@ -65,7 +65,7 @@ def test_event_code_must_be_unique():
             "event_code": "PYCONF-2027",
             "venue": "City Convention Centre",
             "category": "Technology",
-            "starts_at": datetime(2027, 1, 11, 10, 0, tzinfo=timezone.utc),
+            "starts_at": datetime(2027, 1, 11, 10, 0, tzinfo=UTC),
             "ticket_price": 499.00,
             "total_seats": 150,
             "available_seats": 150,

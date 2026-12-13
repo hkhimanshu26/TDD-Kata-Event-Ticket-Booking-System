@@ -8,6 +8,7 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.bookings import router as bookings_router
 from app.api.routes.events import router as events_router
 from app.database import Base, engine
+
 # Import models so SQLAlchemy registers every table before create_all runs.
 from app.models.booking import Booking  # noqa: F401
 from app.models.event import Event  # noqa: F401

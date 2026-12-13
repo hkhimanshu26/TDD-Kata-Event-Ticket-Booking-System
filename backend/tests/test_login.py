@@ -12,9 +12,7 @@ from app.database import Base
 from app.services.auth import (
     authenticate_user,
     create_access_token,
-    verify_password,
 )
-
 
 TEST_SECRET = "test-only-secret-key-that-is-long-enough"
 

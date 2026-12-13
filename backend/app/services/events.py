@@ -1,6 +1,6 @@
 """Application services for event management."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
@@ -80,7 +80,7 @@ def list_events(
     max_price: float | None = None,
 ) -> list[Event]:
     """Return upcoming events, optionally filtered by text and ticket price."""
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     query = db.query(Event).filter(Event.starts_at > now)
 
     if search and search.strip():

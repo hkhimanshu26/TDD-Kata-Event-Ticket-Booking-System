@@ -3,7 +3,7 @@
 Keeping these rules independent of HTTP and database code makes them easy
 to test and reuse from API endpoints and services.
 """
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from math import isfinite
 from numbers import Real
 
@@ -32,15 +32,15 @@ def validate_booking(
     if not isinstance(event_starts_at, datetime):
         raise BookingRuleError("Event start time must be a valid datetime.")
 
-    current_time = now or datetime.now(timezone.utc)
+    current_time = now or datetime.now(UTC)
     event_time = event_starts_at
 
     # Treat naive datetimes consistently as UTC; API inputs should ideally
     # include an explicit timezone offset.
     if event_time.tzinfo is None:
-        event_time = event_time.replace(tzinfo=timezone.utc)
+        event_time = event_time.replace(tzinfo=UTC)
     if current_time.tzinfo is None:
-        current_time = current_time.replace(tzinfo=timezone.utc)
+        current_time = current_time.replace(tzinfo=UTC)
 
     if event_time <= current_time:
         raise BookingRuleError("This event has already started.")

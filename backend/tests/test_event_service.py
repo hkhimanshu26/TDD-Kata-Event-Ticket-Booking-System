@@ -1,6 +1,6 @@
 """Tests for event creation service and authorization."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine
@@ -61,7 +61,7 @@ def valid_event_data():
         "description": "A practical Python event",
         "venue": "City Convention Centre",
         "category": "Technology",
-        "starts_at": datetime.now(timezone.utc) + timedelta(days=30),
+        "starts_at": datetime.now(UTC) + timedelta(days=30),
         "ticket_price": 499.0,
         "total_seats": 150,
     }

@@ -1,6 +1,6 @@
 """Tests for JWT-protected user dependency."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi import HTTPException
@@ -10,7 +10,6 @@ from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.database import Base
-from app.models.user import User
 from app.services.auth import create_access_token, register_user
 
 TEST_SECRET = "test-only-secret-key-that-is-long-enough"
@@ -71,7 +70,7 @@ def test_current_user_rejects_expired_token(db_session, registered_user, monkeyp
     monkeypatch.setenv("JWT_SECRET_KEY", TEST_SECRET)
     expired_payload = {
         "sub": str(registered_user.id),
-        "exp": datetime.now(timezone.utc) - timedelta(minutes=1),
+        "exp": datetime.now(UTC) - timedelta(minutes=1),
     }
     token = jwt.encode(expired_payload, TEST_SECRET, algorithm="HS256")
 

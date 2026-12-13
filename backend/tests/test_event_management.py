@@ -1,6 +1,6 @@
 """Tests for event discovery, filtering, updates, and deletion."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine
@@ -52,7 +52,7 @@ def add_event(db, *, name, code, venue, category, days, price):
         event_code=code,
         venue=venue,
         category=category,
-        starts_at=datetime.now(timezone.utc) + timedelta(days=days),
+        starts_at=datetime.now(UTC) + timedelta(days=days),
         ticket_price=price,
         total_seats=100,
         available_seats=100,

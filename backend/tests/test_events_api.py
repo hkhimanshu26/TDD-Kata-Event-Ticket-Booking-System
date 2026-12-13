@@ -1,6 +1,6 @@
 """HTTP integration tests for event endpoints."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -69,7 +69,7 @@ def event_payload(**overrides):
         "description": "A practical Python event.",
         "venue": "City Hall",
         "category": "Technology",
-        "starts_at": (datetime.now(timezone.utc) + timedelta(days=30)).isoformat(),
+        "starts_at": (datetime.now(UTC) + timedelta(days=30)).isoformat(),
         "ticket_price": 500,
         "total_seats": 120,
     }
@@ -133,13 +133,13 @@ def test_public_event_list_endpoint_supports_search_and_filters(client, accounts
         Event(
             name="Python Conference", event_code="PYTHON", venue="City Hall",
             category="Technology",
-            starts_at=datetime.now(timezone.utc) + timedelta(days=20),
+            starts_at=datetime.now(UTC) + timedelta(days=20),
             ticket_price=500, total_seats=100, available_seats=100,
         ),
         Event(
             name="Music Night", event_code="MUSIC", venue="Arena",
             category="Music",
-            starts_at=datetime.now(timezone.utc) + timedelta(days=25),
+            starts_at=datetime.now(UTC) + timedelta(days=25),
             ticket_price=200, total_seats=100, available_seats=100,
         ),
     ])

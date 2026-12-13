@@ -1,5 +1,5 @@
 """Tests for ticket booking and cancellation services."""
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine
@@ -33,7 +33,7 @@ def setup(db_session):
     event = Event(
         name="Python Conference", event_code="PYBOOK", venue="Hall",
         category="Technology",
-        starts_at=datetime.now(timezone.utc) + timedelta(days=5),
+        starts_at=datetime.now(UTC) + timedelta(days=5),
         ticket_price=250.0, total_seats=10, available_seats=10,
     )
     db_session.add_all([user, other, event])

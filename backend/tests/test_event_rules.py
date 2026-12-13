@@ -4,14 +4,13 @@ These tests define valid event data and reject invalid values before the
 event model or API is implemented.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from app.domain.event_rules import EventRuleError, validate_event
 
-
-NOW = datetime(2026, 12, 12, 10, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 12, 10, 0, tzinfo=UTC)
 
 
 def valid_event_data():

@@ -9,7 +9,6 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.services.auth import authenticate_user, create_access_token, register_user
 
-
 router = APIRouter(prefix="/api/auth", tags=["authentication"])
 
 

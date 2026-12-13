@@ -3,12 +3,12 @@
 import hashlib
 import hmac
 import secrets
+from datetime import UTC
 
 from sqlalchemy.orm import Session
 
 from app.domain.auth_rules import normalize_email, validate_password
 from app.models.user import User
-
 
 _SCRYPT_N = 2**14
 _SCRYPT_R = 8
@@ -95,7 +95,7 @@ def create_access_token(
 ) -> str:
     """Create a signed JWT containing the user's ID and an expiry timestamp."""
     import os
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
 
     from jose import jwt
 
@@ -103,6 +103,6 @@ def create_access_token(
     if not signing_key:
         raise ValueError("JWT_SECRET_KEY must be configured before creating access tokens.")
     lifetime = expires_delta or timedelta(minutes=30)
-    expires_at = datetime.now(timezone.utc) + lifetime
+    expires_at = datetime.now(UTC) + lifetime
     payload = {"sub": str(user_id), "exp": expires_at}
     return jwt.encode(payload, signing_key, algorithm="HS256")

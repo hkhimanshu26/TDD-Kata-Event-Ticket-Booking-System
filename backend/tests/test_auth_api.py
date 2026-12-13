@@ -4,7 +4,7 @@ These tests specify the public register and login endpoints before their
 implementation is added.
 """
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from fastapi.testclient import TestClient
@@ -15,8 +15,6 @@ from sqlalchemy.pool import StaticPool
 
 from app.database import Base, get_db
 from app.main import app
-from app.models.user import User
-
 
 TEST_SECRET = "test-only-secret-key-that-is-long-enough"
 
@@ -119,7 +117,7 @@ def test_login_endpoint_returns_bearer_token(client):
 
     payload = jwt.decode(body["access_token"], TEST_SECRET, algorithms=["HS256"])
     assert payload["sub"] == "1"
-    assert payload["exp"] > int(datetime.now(timezone.utc).timestamp())
+    assert payload["exp"] > int(datetime.now(UTC).timestamp())
 
 
 def test_login_endpoint_rejects_incorrect_password(client):
